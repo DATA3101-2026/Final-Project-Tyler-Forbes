@@ -15,4 +15,7 @@ Remember to use this to log your project process every time you use AI. Each tim
 
 | Date | Stage | Tool | What I asked | What I did with it |
 |---|---|---|---|---|
-|Nov 17, 2026 | Stage 2 | GPT-6 | Asked to scour the web for sources I could check by hand, asked it to look at what it could actually access because my prior uses of it for other projects would give bad links | Followed a link to a promising source and looked at validity of other sources, found good source to work with and confirmed its legitimacy | 
+| Nov 17, 2026 | Stage 2 | GPT-6 | Asked to scour the web for sources I could check by hand, asked it to look at what it could actually access because my prior uses of it for other projects would give bad links | Followed a link to a promising source and looked at validity of other sources, found good source to work with and confirmed its legitimacy | 
+| Nov 28 | Stage 3 | GPT-6 | Asked how to use the usportsr package to extract play-by-play data from usports football | I accessed usports football data and put it in a dataframe, made my day |
+| Nov 29 | Stage 3 | GPT-6 | Asked for starter help with modelling and using my data mixed with the code i've learned from all of my data science classes | executed my ideas in splitting play-by-play data and mapping the results of different decisions, as well as their expected results based on actual results |
+|Nov 29| Stage 3 | GPT-6 | Asked for basic visualization help to combine my regression with actual results | created visualizations showing predicted probability of success for field goals and go for it conversions  |

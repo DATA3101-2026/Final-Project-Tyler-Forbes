@@ -1,72 +1,31 @@
-# Final-Project
+# Third-Down Decision-Making in U SPORTS Football
 
-This repo serves as a template for how to structure your final project and submissions. 
+This project uses U SPORTS canadian football data from 2023-2026 to examine third down decision-making. Logistic regression is used to estimate conversion and field goal success probabilities based on distance.
 
-The repository works in two ways:
+## Reproduction
 
-1) Templates for project submissions can be found here at each stage.
-2) The directories for data and AI logs are set up so that they can also be updated within your git repo.
+Requires R, tidyverse and ggplot2. Run the following scripts from the repository root in order:
 
+1) `scripts/creating_raw_data.R`
+2) `scripts/cleaning_data.R`
+3) `scripts/modelling.R`
+4) `scripts/visualization.R`
 
-### How to set up your Final Project repository
+Variable descriptions are provided in `DATA_DICTIONARY.md`.
 
-When you are presenting your project to your peers for testing the code, or potentially using it as a reference for future work / school opportunities, you probably won't want others to have to sift through all the other practice code you've been developing through this term!
+## Visualizations
 
-Because of that, this repository has been set up as a template. That means that you are going to be creating a new repository for your final project within the DATA3101 organization. Here's the instructions:
+![Conversion Probability](images/thirddownconversion.png)
 
-1) Navigate to the Final-Project repository in the Data3101 Organization
-2) To the right of the "Star" button above the file list, there's a new button titled `Use this template`. Click 'Create a New Repository`. This will take you to a new window.
-3) Select 'DATA3101-2026` as the repository owner
-4) Type in your repository name with the format as *Final-Project-FirstName-LastName* (replacing the names with your name).
-5) Choose repository visibility. If you want this to be moved to your personal GitHub profile later (making sure that you control how it exists past the class end date), make sure it is visible as `public` so that you can bring it out of our class' organization page.
-6) Click `Create repository from template`
+![Field Goal Probability](images/fgsuccesses.png)
 
-Voila! You now have created a second repository in this class.
+The graphs compare observed success rates with predicted probabilities made using a regression model. Team strength and game circumstances are not mostly not considered, only kneels & misc were removed.
 
-Later on, you will have to clone your new repo to your local computer, so that you can update your work and push it back up to GitHub. As a refresher, I'll add in the cloning instructions into this README. But before we walk through that, let's make sure your computer will be set up so that it's really clear for you what you are working on each time you open R.
+## Ethics
 
-### Reducing git commit confusion
+Publicly available data is used for academic purposes rather than evaluating individual athletes. Original sources should be credited, and redistribution permissions should be verified before reuse.
 
-Here's a couple tips for how to not confuse future commits between assignments, live coding sessions, and your final project:
+## Sources
 
-- When you clone your new repo to your computer, DO NOT save it within the `.RProj` folder you are using for your class repo.
-- Instead, clone it to the parent directory above the repo. Here's a picture to show what I've done in my example.
-
-![Image showing where you might want to save your repository to avoid confusion.](./images/RepoOrganization.png)
-
-The image above shows how I've organized my files in the folder I use to keep track of all things DATA3101.
-
-- The DATA3101 folder on the left keeps me organized with the class I'm teaching
-- Inside, you can see the admin folder I've been using to keep track of things in the class
-  - For example: my Assignment-Docs folder is connected to the Assignment-Docs you've referenced before for previous assignments in our GitHub organization!
-  - The actual scripts and other things I do in this class have been saved in the `Code` subfolder instead
-- In `Code/` you can see where I've created two coding repositories. 
-    - `R_Project_3101` is what I used to test initial cloning or forking problems people may have had in Assignments 1 & 3. I also save my live coding things in there, but keep this repo local so that I don't confuse course development with what we do together
-    - `Final-Project` is the folder that I used to create the repo template for **your** final projects!
-    - Each of the two subfolders within `Code` (`R_Project_3101` and `Final-Project`) were initially cloned from GitHub. 
-
-You don't have to organize your course documents in exactly the same way I have been, if you have your own system that's fine! Here is how you can reduce confusion though for future coding sessions and project development.
-
-1. Once you've cloned your new Final Project repository to your computer, open a new RStudio session
-2. Select `File > New Project`
-3. Click `Use Existing Directory` in the New Project window
-
-You now have a new RProject that should work the same as your existing Project.
-
-#### Housekeeping Tips
-
-Whenever you are starting a new coding session, make sure you have opened the RProject you intend to work on. For instance, don't expect your live coding to update and commit cleanly in your original class repository if you were updating it in your Final Project repository!
-
-Always save your file, and commit it when you are ending a coding or writing session.
-
-Push your commits often! If you make mistakes (we're all human, it happens), this means you can see exactly where you may have accidently saved a file in the wrong folder.
-
-
-
-
-
-
-
-
-
-
+- [UWAGGS](https://github.com/uwaggs/usports-data/releases/tag/fball_pbp) - Football play-by-play datasets combined across four seasons.
+- [U SPORTS](https://en.usports.ca/) - Original source of game statistics.
