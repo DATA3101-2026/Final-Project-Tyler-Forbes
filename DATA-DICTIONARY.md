@@ -2,7 +2,7 @@
 
 ## Cleaned Data
 
-The primary dataset, `football_clean.csv`, contains 56,761 observations and 37 variables. Each observation = a play in a U SPORTS canadian football game. The `3rd_down_plays.csv` dataset contains the same variables, filtered to third-down plays.
+The primary dataset, `football_clean.csv`, contains 56,761 observations and 38 variables. Each observation = a play in a U SPORTS canadian football game. The `3rd_down_plays.csv` dataset contains the same variables, filtered to third-down plays.
 
 U SPORTS refers to the original play-by-play data accessed through the UWAGGS GitHub repository. Derived variables were created during data processing.
 
@@ -43,8 +43,9 @@ U SPORTS refers to the original play-by-play data accessed through the UWAGGS Gi
 | yards_to_gain | Distance required for a first down, with goal-to-go situations using yards_to_endzone | Numeric | Yards | 1-109 | Removed | Derived |
 | play_type | Classification of plays using descriptions and event indicators | Character | None | Go for it, Punt, Field goal | Other plays removed | Derived |
 | first_down | Whether the play description identifies a first down | Logical | None | TRUE, FALSE | None | Derived from description |
-| converted | Whether an offensive attempt resulted in a first down or touchdown | Integer | None | 0, 1 | NA for punts, field goals and excluded fumbles | Derived from first_down, touchdown and turnover indicators |
+| converted | Whether an offensive attempt resulted in a first down or touchdown | Integer | None | 0, 1 | NA for punts, field goals and excluded fumbles | Derived from first_down, yards_gained |
 | fg_success | Whether a field goal attempt was successful according to its description | Integer | None | 0, 1 | NA for non-field-goal plays | Derived from description |
+| yards_gained | Yardage gained extracted from play descriptions | Numeric | Yards | Non-negative numeric values | NA when yardage cannot be extracted | Derived from description |
 
 ## Modelled Data
 
@@ -59,8 +60,11 @@ The following variables were created during statistical modelling and are stored
 | successful | Number of successful field goal attempts at a specified distance | Integer | Field goals | 0 to attempts | None expected | Derived from fg_success |
 | success_rate | Proportion of successful field goal attempts | Numeric | Proportion | 0-1 | Missing outcomes excluded | Derived |
 | probability | Estimated probability of success calculated using predict() on the relevant logistic regression model | Numeric | Probability | 0-1 | None expected | Derived |
+| field_position | Distance to the opposing endzone rounded upward to the nearest 10 yards | Numeric | Yards | 10, 20, ..., 110 | None | Derived from yards_to_endzone |
+| frequency | Proportion of a given play type within a field position interval | Numeric | Proportion | 0-1 | None | Derived from attempts |
 
 ## Data Quality
 
-Some extreme values remain in the due to inconsistencies in the original play-by-play descriptions and tracking methods. The conversion regression is restricted to attempts requiring between 1 and 30 yards (a very generous range), with predictions generated for 1 to 20 yd range. The field goal regression model is restricted to attempts between 8 and 63 yards.
-
+Some extreme values remain in the due to inconsistencies in the original play-by-play descriptions and tracking methods. 
+The conversion regression is restricted to attempts requiring between 1 and 30 yards (a very generous range), with predictions generated for 1 to 20 yd range. The field goal regression model is restricted to attempts between 8 and 63 yards.
+Inconsistencies in first-down reporting across seasons were addressed by extracting yardage gained from play descriptions.

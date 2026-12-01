@@ -92,7 +92,7 @@ football <- football %>% #We are splitting decisions that teams made on a down a
       str_detect(description, regex("field goal attempt",
                                     ignore_case = TRUE)) ~ "Field goal",
       punt == 1 ~ "Punt",
-      rush == 1 | pass_complete == 1 |
+      rush == 1 | pass_complete == 1 | intercepted == 1 |
         pass_incomplete == 1 | sack == 1 ~ "Go for it", #indicates that they tried a play not involving kicking
       TRUE ~ "Other"
     )
@@ -103,7 +103,7 @@ football_clean <- football %>%
     # Only include actual offensive downs - pbp is also used for things like injuries and times or kickoffs
     down %in% c(1, 2, 3),
     
-    # Remove plays without an identifiable offensive team
+    # Removing plays without an identifiable offensive team
     !is.na(team),
     team != "OT",
     # penalties
@@ -115,6 +115,7 @@ football_clean <- football %>%
     between(yards_to_endzone, 1, 109),
     between(yards_to_gain, 1, 110),
     yards_to_gain <= yards_to_endzone,
+    !(yards_for_next_down == "Goal" & field_team == team), #removes incorrectly labelled plays where a team has goal to go but is listed in their own territory
     
     # Exclude kneels and other misc plays
     !str_detect(description, regex("^team rush|kneel", ignore_case = TRUE)),
@@ -132,19 +133,29 @@ football_clean <- football_clean %>%
       regex("1ST DOWN|FIRST DOWN", ignore_case = TRUE)
     ),
     
+    yards_gained = as.numeric(
+      str_match(
+        description,
+        regex("\\bfor\\s+(\\d+)\\s+yards?\\b",
+              ignore_case = TRUE)
+      )[, 2]
+    ),
+    
     # identifying successful "go for it" attempts
     converted = case_when(
       play_type != "Go for it" ~ NA_integer_,
       intercepted == 1 ~ 0L,
       fumble == 1 ~ NA_integer_,
-      first_down | touchdown == 1 ~ 1L,
+      touchdown == 1 | first_down ~ 1L,
+      (rush == 1 | pass_complete == 1) &
+        yards_gained >= yards_to_gain ~ 1L,
       TRUE ~ 0L
     ),
     
     # successful field goal attempts
     fg_success = case_when(
       play_type != "Field goal" ~ NA_integer_,
-      str_detect(description, regex("\\bGOOD\\b",
+      str_detect(description, regex("field goal attempt from \\d+ GOOD\\b",
                                     ignore_case = TRUE)) ~ 1L,
       TRUE ~ 0L
     )

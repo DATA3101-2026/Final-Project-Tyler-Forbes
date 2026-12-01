@@ -93,19 +93,36 @@ fg_predictions <- tibble(
 View(fg_predictions)
 
 
+decision_frequency <- third_down %>% #frequency of each third down decision
+  filter(
+    play_type != "Field goal" | yards_to_endzone <= 63
+  ) %>%
+  mutate(
+    field_position = ceiling(yards_to_endzone / 10) * 10 #rounding to ten yard intervals
+  ) %>%
+  group_by(field_position, play_type) %>%
+  summarise(
+    attempts = n(),
+    .groups = "drop"
+  ) %>%
+  group_by(field_position) %>%
+  mutate(
+    frequency = attempts / sum(attempts)
+  ) %>%
+  ungroup()
 
+View(decision_frequency)
 
 # Saving fitted regression models
 saveRDS(conversion_model, "models/conversion_model.rds")
 saveRDS(fg_model, "models/fg_model.rds")
 
-# Export conversion and field goal rates
+# Export conversion and field goal data
 write_csv(conversion_rates, "data/modelled/conversion_rates.csv")
 write_csv(fg_rates, "data/modelled/fg_rates.csv")
-
-# Export predicted probabilities
 write_csv(conversion_predictions, "data/modelled/conversion_predictions.csv")
 write_csv(fg_predictions, "data/modelled/fg_predictions.csv")
+write_csv(decision_frequency, "data/modelled/decision_frequency.csv")
 
 
 

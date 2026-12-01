@@ -1,6 +1,7 @@
 # Third-Down Decision-Making in U SPORTS Football
 
 This project uses U SPORTS canadian football data from 2023-2026 to examine third down decision-making. Logistic regression is used to estimate conversion and field goal success probabilities based on distance.
+The project originally intended to use CFL data but transitioned to U SPORTS due to difficulties accessing the original data source.
 
 ## Reproduction
 
@@ -19,7 +20,10 @@ Variable descriptions are provided in `DATA_DICTIONARY.md`.
 
 ![Field Goal Probability](images/fgsuccesses.png)
 
+![Third-Down Decisions](figures/decision_frequency.png)
+
 The graphs compare observed success rates with predicted probabilities made using a regression model. Team strength and game circumstances are not mostly not considered, only kneels & misc were removed.
+The third graph shows historical third-down decision-making across 10-yard field position intervals.
 
 ## Ethics
 
